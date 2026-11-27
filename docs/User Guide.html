@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Data Extractor for Blender - User Guide</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dadce0; --accent:#1a73e8; --tint:#eef4fd; --warn:#fdf3e1; --warnline:#e8a33d; }
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.55; font-size: 10.5pt; margin: 0 auto; max-width: 820px; padding: 24px; background: #fff; }
+  h1 { font-size: 24pt; margin: 0 0 4px; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { font-size: 15pt; margin: 30px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 18px 0 6px; font-weight: 600; break-after: avoid; }
+  p { margin: 6px 0; }
+  .subtitle { color: var(--muted); font-size: 12pt; margin: 0 0 18px; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.8pt; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 9pt; }
+  tr { break-inside: avoid; }
+  td:first-child { width: 30%; font-weight: 600; }
+  .ui { font-weight: 600; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 9.3pt; background: #f1f3f4; padding: 1px 4px; border-radius: 3px; }
+  .note, .tip { padding: 8px 12px; border-radius: 6px; margin: 10px 0; break-inside: avoid; }
+  .tip { background: var(--tint); border-left: 3px solid var(--accent); }
+  .note { background: var(--warn); border-left: 3px solid var(--warnline); }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .flow div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; break-inside: avoid; }
+  .flow b { display: block; color: var(--accent); font-size: 9pt; }
+  ol, ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 3px 0; }
+  .toc { columns: 2; font-size: 10pt; margin: 8px 0 0; padding-left: 18px; }
+  @media (max-width: 600px) { .flow { grid-template-columns: 1fr 1fr; } .toc { columns: 1; } body { padding: 16px; } }
+</style>
+</head>
+<body>
+
+<h1>Light Data Extractor for Blender</h1>
+<p class="subtitle">User guide, version 1.0</p>
+<p>Light Data Extractor for Blender creates lights that take their color and brightness from your footage, all inside Blender. A window, a TV screen, or a fire in your shot can light your 3D scene with the same color, frame by frame. You don't need After Effects.</p>
+
+<div class="flow">
+  <div><b>1 Footage</b>Load a movie, image sequence, or image</div>
+  <div><b>2 Lights</b>Add lights and place their sample squares</div>
+  <div><b>3 Adjust</b>Set brightness, color, and sampling</div>
+  <div><b>4 Bake</b>Keyframe the lights for rendering</div>
+</div>
+
+<h3>Contents</h3>
+<ol class="toc">
+  <li>Install</li>
+  <li>Quick start</li>
+  <li>How a light works</li>
+  <li>Step 1: Footage</li>
+  <li>Step 2: Lights</li>
+  <li>Step 3: Adjust</li>
+  <li>Step 4: Bake</li>
+  <li>Advanced settings</li>
+  <li>Tips</li>
+  <li>Troubleshooting</li>
+  <li>Support</li>
+</ol>
+<p class="meta">Requirements: Blender 4.2 or later.</p>
+
+<h2>1. Install</h2>
+<ol>
+  <li>Open <span class="ui">Edit &gt; Preferences &gt; Get Extensions</span>.</li>
+  <li>Open the menu at the top right and choose <span class="ui">Install from Disk</span>.</li>
+  <li>Select <code>Light-Data-Extractor-for-Blender-1.0.0.zip</code>. Don't unzip it first.</li>
+  <li>In the 3D Viewport, press <span class="ui">N</span> to open the sidebar and click the <span class="ui">LDE</span> tab.</li>
+</ol>
+
+<h2>2. Quick start</h2>
+<ol>
+  <li>In the <span class="ui">LDE</span> tab, click <span class="ui">Load Footage</span> and choose your footage. The view switches to the new camera.</li>
+  <li>Choose how many lights you want and click <span class="ui">Add Lights</span>.</li>
+  <li>Select a green square and drag it over the part of the footage that light should take its color from. Press <span class="ui">G</span> to move it.</li>
+  <li>Scrub the timeline. With <span class="ui">Live Preview</span> on, the lights change with the footage.</li>
+  <li>Adjust <span class="ui">Brightness</span> and <span class="ui">Distance From Footage</span> until it looks right.</li>
+  <li>Click <span class="ui">Bake Lights</span> to keyframe the lights, then render.</li>
+</ol>
+
+<h2>3. How a light works</h2>
+<p>Each light has two objects in the <code>LDE Lights</code> collection:</p>
+<table>
+  <tr><th>Object</th><th>What it does</th></tr>
+  <tr><td>Light, for example <code>LDE Light 1</code></td><td>The light that lights your scene. It follows its sample square, a set distance in front of the footage.</td></tr>
+  <tr><td>Sample square, for example <code>LDE Light 1 Sample</code></td><td>The green square on the footage. The light takes the average color inside it. It never renders.</td></tr>
+</table>
+<p>The light's color follows the footage's color, and its power follows how bright that area is. The collection also holds the footage plane, <code>LDE Footage</code>, and the camera, <code>LDE Camera</code>.</p>
+<div class="tip">Keyframe a sample square's position to make it follow something moving in the footage. Baking uses the square's position on every frame.</div>
+
+<h2>4. Step 1: Footage</h2>
+<p>Click <span class="ui">Load Footage</span> and choose a movie, an image sequence (pick any frame), or a single image. This creates:</p>
+<ul>
+  <li>a plane showing your footage, which the camera sees but which doesn't light or shadow your scene</li>
+  <li>a 50 mm camera that frames the footage exactly</li>
+  <li>matching render size, frame rate, and timeline length</li>
+</ul>
+<p>Blender then reads every footage frame once, at low resolution, so it can sample colors quickly. Long movies take a moment.</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Start Frame</td><td>The timeline frame where the footage starts.</td></tr>
+  <tr><td>Skip Frames</td><td>Skips this many frames at the start of the footage.</td></tr>
+  <tr><td>Change Footage</td><td>Loads different footage. Your lights stay.</td></tr>
+</table>
+
+<h2>5. Step 2: Lights</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Lights menu</td><td>The first menu, for example <span class="ui">1 light (center)</span>. Chooses how many lights to add and how to arrange them: 1, a row or column of 3, or grids of 4, 8, or 9.</td></tr>
+  <tr><td>Point, Spot</td><td><span class="ui">Point</span> lights shine in every direction. <span class="ui">Spot</span> lights shine in a cone toward the footage.</td></tr>
+  <tr><td>Add Lights</td><td>Adds the lights with their sample squares.</td></tr>
+</table>
+<p>The list shows every light. Click a name to select it, or click <span class="ui">×</span> to delete that light and its square.</p>
+
+<h2>6. Step 3: Adjust</h2>
+<p>Select a light or its sample square to show its settings.</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Brightness</td><td>Light level when the sampled area is fully bright, as a percentage of <span class="ui">Power</span>.</td></tr>
+  <tr><td>Saturation</td><td>Makes the light more or less colorful than the footage. 100% matches the footage, 0% is white light.</td></tr>
+  <tr><td>Distance From Footage</td><td>How far the light sits in front of the footage, toward the camera.</td></tr>
+</table>
+<h3>Sampling</h3>
+<table>
+  <tr><td>Width, Height</td><td>Size of the sample square, in footage pixels. Larger areas give smoother color.</td></tr>
+  <tr><td>Smooth</td><td>Averages the color over this many frames before and after, to reduce flicker.</td></tr>
+  <tr><td>Offset</td><td>Samples the footage this many frames earlier (positive) or later (negative).</td></tr>
+  <tr><td>Black</td><td>Footage at or below this brightness turns the light off.</td></tr>
+  <tr><td>White</td><td>Footage at or above this brightness gives the full light level.</td></tr>
+</table>
+<p><span class="ui">Copy to All Lights</span> gives every light the same settings as the selected one.</p>
+
+<h2>7. Step 4: Bake</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Power</td><td>Light power in watts at 100% brightness, for all lights.</td></tr>
+  <tr><td>Live Preview</td><td>Updates the lights as you scrub, move a square, or change a setting.</td></tr>
+  <tr><td>Bake Lights</td><td>Keyframes every light's color and power over the whole timeline.</td></tr>
+</table>
+<p>Baking turns <span class="ui">Live Preview</span> off, so your keyframes are used. If you change something afterwards, the panel says <span class="ui">Settings changed. Bake again to update.</span> Turning <span class="ui">Live Preview</span> back on removes the baked keyframes until you bake again.</p>
+<div class="tip">Always bake before your final render, or before sending the file to a render farm.</div>
+
+<h2>8. Advanced settings</h2>
+<p>Open the <span class="ui">Advanced</span> section at the bottom of the tab.</p>
+<table>
+  <tr><td>Analysis Width</td><td>Width the footage is shrunk to for reading colors. Higher is more precise but slower. 160 is enough for most shots.</td></tr>
+  <tr><td>Read Footage Again</td><td>Reads the footage again, for example after changing <span class="ui">Analysis Width</span> or editing the footage file.</td></tr>
+  <tr><td>Scene Scale</td><td>Meters per footage pixel. 0.01 means a 1920-pixel-wide shot is 19.2 m wide. Set this before loading footage.</td></tr>
+</table>
+
+<h2>9. Tips</h2>
+<ul>
+  <li>The colors Blender reads are saved in an <code>LDE_cache</code> folder next to your <code>.blend</code> file. Keep it with the file to avoid reading the footage again. If you delete it, <span class="ui">Bake Lights</span> makes a new one.</li>
+  <li>Save your <code>.blend</code> file before loading long footage, so the cache is saved in the right place straight away.</li>
+  <li>Use a small sample square on a light source, such as a lamp, and a large one for general room light.</li>
+  <li>Linear footage, such as EXR, is used as it is. Other footage is converted from sRGB, so light colors match what you see.</li>
+</ul>
+
+<h2>10. Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Try this</th></tr>
+  <tr><td>There's no LDE tab</td><td>Press <span class="ui">N</span> in the 3D Viewport. Check the add-on is turned on in <span class="ui">Preferences &gt; Add-ons</span>.</td></tr>
+  <tr><td>It won't install</td><td>It needs Blender 4.2 or later.</td></tr>
+  <tr><td>Blender can't read a movie</td><td>Convert it to an image sequence, or an H.264 or ProRes movie.</td></tr>
+  <tr><td>Lights don't change in the viewport</td><td>Switch the viewport to <span class="ui">Material Preview</span> or <span class="ui">Rendered</span>, and check <span class="ui">Live Preview</span> is on, or bake.</td></tr>
+  <tr><td>Lights flicker</td><td>Raise <span class="ui">Smooth</span>, or make the sample square larger.</td></tr>
+  <tr><td>Lights are too bright or dim</td><td>Change <span class="ui">Power</span> for all lights, or <span class="ui">Brightness</span> for one.</td></tr>
+  <tr><td>The render doesn't match the preview</td><td>Click <span class="ui">Bake Lights</span>. The panel shows when settings have changed since the last bake.</td></tr>
+</table>
+
+<h2>11. Support</h2>
+<p>Email <a href="mailto:graph.support@gmail.com">graph.support@gmail.com</a>. Include your Blender version and any message Blender shows.</p>
+<p class="meta">Light Data Extractor for Blender by Graph Team. Licensed under the GNU General Public License, version 2 or later.</p>
+
+</body>
+</html>

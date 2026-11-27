@@ -1,0 +1,12 @@
+schema_version = "1.0.0"
+id = "light_data_extractor_blender"
+version = "1.0.0"
+name = "Light Data Extractor for Blender"
+tagline = "Lights that take their color and brightness from your footage"
+maintainer = "Graph Team <graph.support@gmail.com>"
+type = "add-on"
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-2.0-or-later"]
+
+[permissions]
+files = "Read footage and save a color cache next to your blend file"
