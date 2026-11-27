@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Data Extractor for After Effects - User Guide</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --line:#dadce0; --accent:#1a73e8; --tint:#eef4fd; --warn:#fdf3e1; --warnline:#e8a33d; }
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.55; font-size: 10.5pt; margin: 0 auto; max-width: 820px; padding: 24px; background: #fff; }
+  h1 { font-size: 24pt; margin: 0 0 4px; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { font-size: 15pt; margin: 30px 0 8px; padding-top: 10px; border-top: 1px solid var(--line); font-weight: 600; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 18px 0 6px; font-weight: 600; break-after: avoid; }
+  p { margin: 6px 0; }
+  .subtitle { color: var(--muted); font-size: 12pt; margin: 0 0 18px; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.8pt; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 9pt; text-transform: none; }
+  tr { break-inside: avoid; }
+  td:first-child { width: 30%; font-weight: 600; }
+  .ui { font-weight: 600; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 9.3pt; background: #f1f3f4; padding: 1px 4px; border-radius: 3px; }
+  .note, .tip { padding: 8px 12px; border-radius: 6px; margin: 10px 0; break-inside: avoid; }
+  .tip { background: var(--tint); border-left: 3px solid var(--accent); }
+  .note { background: var(--warn); border-left: 3px solid var(--warnline); }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .flow div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; break-inside: avoid; }
+  .flow b { display: block; color: var(--accent); font-size: 9pt; }
+  ol, ul { padding-left: 20px; margin: 6px 0; }
+  li { margin: 3px 0; }
+  .toc { columns: 2; font-size: 10pt; margin: 8px 0 0; padding-left: 18px; }
+  @media (max-width: 600px) { .flow { grid-template-columns: 1fr 1fr; } .toc { columns: 1; } body { padding: 16px; } }
+</style>
+</head>
+<body>
+
+<h1>Light Data Extractor for After Effects</h1>
+<p class="subtitle">User guide, version 1.0</p>
+<p>Light Data Extractor creates 3D lights in After Effects that take their color and brightness from your footage. A window, a TV screen, or a fire in your shot can light your 3D layers with the same color, frame by frame. When you're done, you can send the lights, your footage, and a matching camera to Blender with the included <span class="ui">LDE Bridge</span> add-on.</p>
+
+<div class="flow">
+  <div><b>1 Create</b>Add lights that sample your footage</div>
+  <div><b>2 Adjust</b>Set brightness, color, and position</div>
+  <div><b>3 Export</b>Save a file for Blender, or bake</div>
+  <div><b>4 Blender</b>Import with LDE Bridge</div>
+</div>
+
+<h3>Contents</h3>
+<ol class="toc">
+  <li>What's included</li>
+  <li>Install in After Effects</li>
+  <li>Install LDE Bridge in Blender</li>
+  <li>Quick start</li>
+  <li>How a light works</li>
+  <li>Step 1: Create</li>
+  <li>Step 2: Adjust</li>
+  <li>Step 3: Export</li>
+  <li>Bringing lights into Blender</li>
+  <li>Troubleshooting</li>
+  <li>Support</li>
+</ol>
+
+<h2>1. What's included</h2>
+<table>
+  <tr><th>File</th><th>What it is</th></tr>
+  <tr><td><code>Light Data Extractor.jsx</code></td><td>The After Effects panel.</td></tr>
+  <tr><td><code>LDE-Bridge-for-Blender-1.0.0.zip</code></td><td>LDE Bridge, the Blender add-on that imports what you export from After Effects.</td></tr>
+  <tr><td><code>GPL-2.0-or-later.txt</code></td><td>The license for Light Data Extractor and LDE Bridge.</td></tr>
+</table>
+<p class="meta">Requirements: After Effects 2026. For the Blender part, Blender 4.2 or later.</p>
+<div class="note">LDE Bridge only imports files exported from this After Effects panel. If you want to do everything in Blender without After Effects, that's a separate product: Light Data Extractor for Blender.</div>
+
+<h2>2. Install in After Effects</h2>
+<ol>
+  <li>Quit After Effects.</li>
+  <li>Copy <code>Light Data Extractor.jsx</code> into the ScriptUI Panels folder:
+    <ul>
+      <li>Mac: <code>/Applications/Adobe After Effects &lt;version&gt;/Scripts/ScriptUI Panels/</code></li>
+      <li>Windows: <code>C:\Program Files\Adobe\Adobe After Effects &lt;version&gt;\Support Files\Scripts\ScriptUI Panels\</code></li>
+    </ul>
+  </li>
+  <li>Open After Effects and go to <span class="ui">Settings &gt; Scripting &amp; Expressions</span> (Mac: <span class="ui">After Effects &gt; Settings</span>; Windows: <span class="ui">Edit &gt; Preferences</span>). Turn on <span class="ui">Allow Scripts to Write Files and Access Network</span>. Exporting needs this.</li>
+  <li>Open the panel from <span class="ui">Window &gt; Light Data Extractor.jsx</span>. You can dock it like any other panel.</li>
+</ol>
+
+<h2>3. Install LDE Bridge in Blender</h2>
+<ol>
+  <li>In Blender 4.2 or later, open <span class="ui">Edit &gt; Preferences &gt; Get Extensions</span>.</li>
+  <li>Open the menu at the top right and choose <span class="ui">Install from Disk</span>.</li>
+  <li>Select <code>LDE-Bridge-for-Blender-1.0.0.zip</code>. Don't unzip it first.</li>
+  <li>In the 3D Viewport, press <span class="ui">N</span> to open the sidebar and click the <span class="ui">LDE Bridge</span> tab.</li>
+</ol>
+
+<h2>4. Quick start</h2>
+<ol>
+  <li>Open a composition and select your footage layer in the timeline.</li>
+  <li>In the panel's <span class="ui">1 Create</span> tab, choose how many lights you want and click <span class="ui">Create lights</span>.</li>
+  <li>In the Composition panel, drag each green box over the part of the footage that light should take its color from.</li>
+  <li>In <span class="ui">2 Adjust</span>, set <span class="ui">Brightness</span> and <span class="ui">Distance from footage</span>.</li>
+  <li>Your lights are live: play the comp to see them change with the footage.</li>
+  <li>To use them in Blender, go to <span class="ui">3 Export</span>, click <span class="ui">Export for Blender</span>, and import the file in Blender's <span class="ui">LDE Bridge</span> tab.</li>
+</ol>
+
+<h2>5. How a light works</h2>
+<p>Each light you create is made of these layers, all sharing the light's name:</p>
+<table>
+  <tr><th>Layer</th><th>What it does</th></tr>
+  <tr><td>Light layer, for example <code>LDE Point</code></td><td>The 3D light that lights your scene.</td></tr>
+  <tr><td><code>LDE Point Data</code></td><td>The sample point. Move it to choose where the color comes from. It also holds the light's settings as effects.</td></tr>
+  <tr><td><code>LDE Point Zone</code></td><td>The green box that shows the sampled area. It's a guide layer, so it never renders.</td></tr>
+  <tr><td><code>LDE Point Target</code></td><td>Only when <span class="ui">Aim at a target</span> is on. A spot light points at it.</td></tr>
+</table>
+<p>The light reads the average color inside the box on every frame. Its color follows the footage's color, and its brightness follows how bright that area is.</p>
+<div class="tip">Animate or track the <code>Data</code> layer to make a sample point follow something moving in your shot.</div>
+
+<h2>6. Step 1: Create</h2>
+<p>The top of the tab shows which footage layer is selected. After Effects doesn't tell the panel when your selection changes, so it updates when you move your mouse over the panel.</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Name</td><td>Name for the new lights. Numbers are added if the name is taken.</td></tr>
+  <tr><td>Lights</td><td>How many lights to create and how to arrange them: 1, a row or column of 3, or grids of 4, 8, or 9.</td></tr>
+  <tr><td>Type</td><td><span class="ui">Point</span> lights shine in every direction. <span class="ui">Spot</span> lights shine in a cone.</td></tr>
+  <tr><td>Create lights</td><td>Creates the lights from the selected footage layer.</td></tr>
+</table>
+<h3>Options</h3>
+<table>
+  <tr><td>Sample width, Height</td><td>Size of the sampled area, in pixels. Larger areas give smoother color.</td></tr>
+  <tr><td>Follow sample point</td><td>The light moves with its sample point.</td></tr>
+  <tr><td>Aim at a target</td><td>Adds a target layer. Spot lights point at it. Turns on automatically for spot lights.</td></tr>
+</table>
+<h3>Your lights</h3>
+<p>Lists the lights in the current comp. Click one to select it and show its settings in <span class="ui">2 Adjust</span>. <span class="ui">Duplicate</span> copies the selected light, and <span class="ui">Delete</span> removes it.</p>
+<h3>Light tools</h3>
+<table>
+  <tr><td>Filter</td><td>Shows only lights whose names contain this text.</td></tr>
+  <tr><td>Select in timeline</td><td>Selects the light's <span class="ui">Sample point</span>, <span class="ui">Light</span>, or <span class="ui">Target</span> layer.</td></tr>
+  <tr><td>Refresh list</td><td>Updates the list, for example after you rename layers.</td></tr>
+  <tr><td>Delete all</td><td>Deletes every light in the comp, after asking you to confirm.</td></tr>
+</table>
+
+<h2>7. Step 2: Adjust</h2>
+<p>Choose a light at the top. Set <span class="ui">Change</span> to <span class="ui">This light</span> to edit one light, or <span class="ui">All lights</span> to change every light in the comp at once.</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Brightness</td><td>Light intensity when the sampled area is fully bright. 150 means 150% intensity.</td></tr>
+  <tr><td>Saturation</td><td>Makes the light more or less colorful than the footage. 100 matches the footage, 0 is white light.</td></tr>
+  <tr><td>Distance from footage</td><td>How far the light sits in front of the footage, in pixels. Negative values are toward the camera.</td></tr>
+  <tr><td>Follow sample point</td><td>The light moves with its sample point.</td></tr>
+</table>
+<h3>Position offset</h3>
+<p>Moves the light away from its sample point: <span class="ui">Left and right</span> and <span class="ui">Up and down</span>, in pixels. <span class="ui">Snap to sample point</span> puts it back. These are off when <span class="ui">Change</span> is set to <span class="ui">All lights</span>.</p>
+<h3>Sampling</h3>
+<table>
+  <tr><td>Sample width, Height</td><td>Size of the sampled area, in pixels.</td></tr>
+  <tr><td>Smooth</td><td>Averages the color over this many frames before and after, to reduce flicker.</td></tr>
+  <tr><td>Offset</td><td>Samples the footage this many frames earlier (positive) or later (negative).</td></tr>
+  <tr><td>Black %</td><td>Footage at or below this brightness turns the light off.</td></tr>
+  <tr><td>White %</td><td>Footage at or above this brightness gives full brightness.</td></tr>
+  <tr><td>Ignore transparency %</td><td>Reduces the effect of transparent pixels on the color.</td></tr>
+</table>
+<h3>Falloff and cone</h3>
+<table>
+  <tr><td>Falloff</td><td>How the light fades with distance: <span class="ui">None</span>, <span class="ui">Smooth</span>, or <span class="ui">Inverse square</span>.</td></tr>
+  <tr><td>Radius, Distance</td><td>Where the fade starts and how far it reaches.</td></tr>
+  <tr><td>Cone °, Feather %</td><td>Spot lights only. The cone's width and how soft its edge is.</td></tr>
+</table>
+<p><span class="ui">Copy settings to all lights</span> gives every light in the comp the settings shown.</p>
+
+<h2>8. Step 3: Export</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Frames</td><td>Export the <span class="ui">Full comp</span> or only the <span class="ui">Work area</span>.</td></tr>
+  <tr><td>Include footage for Blender</td><td>Also exports where your footage file is and how it's cut and timed, so Blender can show it on a plane.</td></tr>
+  <tr><td>Color swatch</td><td>The selected light's color on the current frame.</td></tr>
+  <tr><td>Export for Blender</td><td>Saves a <code>.json</code> file with every light's animation.</td></tr>
+</table>
+<h3>Stay in After Effects</h3>
+<p>Lights normally update live, using expressions. <span class="ui">Bake</span> turns this into keyframes, which plays faster and doesn't depend on the footage layer. <span class="ui">Restore</span> turns baked lights back into live ones.</p>
+<table>
+  <tr><td>Colors of all lights</td><td>Lists every light's color on the current frame. Click <span class="ui">Update colors</span> to refresh it.</td></tr>
+  <tr><td>Bake options</td><td><span class="ui">Reduce keyframes</span> removes keyframes that aren't needed. Raise <span class="ui">Tolerance</span> to remove more. <span class="ui">Keep reducing however long it takes</span> removes the time limit for long comps.</td></tr>
+  <tr><td>Import JSON</td><td>Recreates lights from an exported file, as <span class="ui">Keyframes</span> or as <span class="ui">Live linked lights</span>. Live linked lights need a footage layer chosen in their <code>Data</code> layer's <span class="ui">LDE_Source_Layer</span> effect.</td></tr>
+  <tr><td>Link to other layers</td><td>Drives another layer from a light's sample point. Click <span class="ui">Add link</span>, then choose a sample point and a target layer. The target gets the color and brightness as effects you can use in expressions.</td></tr>
+  <tr><td>Presets</td><td><span class="ui">Save preset</span> and <span class="ui">Load preset</span> store all panel settings in a file.</td></tr>
+</table>
+
+<h2>9. Bringing lights into Blender</h2>
+<ol>
+  <li>In Blender, open the <span class="ui">LDE Bridge</span> tab and click <span class="ui">Import</span>. You can also use <span class="ui">File &gt; Import &gt; LDE Bridge: After Effects Lights (.json)</span>.</li>
+  <li>Choose the file you exported. You get the lights with their animation, your footage on a plane with the same cut and timing, and a camera that frames it like After Effects.</li>
+  <li>If you export again from After Effects, click <span class="ui">Reload</span>. The same lights are updated, not duplicated.</li>
+</ol>
+<h3>Import options</h3>
+<table>
+  <tr><td>Sync Scene FPS &amp; Frame Range</td><td>Matches Blender's frame rate and timeline to the comp.</td></tr>
+  <tr><td>Create Footage Plane</td><td>Shows your footage on a plane behind the lights.</td></tr>
+  <tr><td>Create Matching Camera</td><td>Adds a 50 mm camera that frames the footage like After Effects' default view.</td></tr>
+  <tr><td>Create Comp Frame Guide</td><td>Adds a rectangle showing the comp's edges. It doesn't render.</td></tr>
+  <tr><td>Update Existing Lights</td><td>Updates lights from an earlier import instead of adding new ones.</td></tr>
+  <tr><td>Convert sRGB Colors to Linear</td><td>Converts colors for Blender. Turn it off if your After Effects project uses a linear working space.</td></tr>
+</table>
+<h3>Advanced</h3>
+<table>
+  <tr><td>Position Scale</td><td>Meters per After Effects pixel. 0.01 means 100 pixels per meter.</td></tr>
+  <tr><td>Power (W at 100%)</td><td>Light power in watts at 100% intensity. Change this if lights are too bright or dim.</td></tr>
+  <tr><td>Soft Radius Mult</td><td>How the falloff radius turns into the light's soft shadow size.</td></tr>
+</table>
+<h3>What Blender shows of your footage</h3>
+<ul>
+  <li>Blender loads the original footage file, so it doesn't show After Effects effects, masks, or color grading on that layer. The panel tells you when this applies.</li>
+  <li>Pre-comps can't be loaded. Render the pre-comp to a movie or image sequence and use that as the footage layer.</li>
+  <li>If the footage layer is animated, 3D, or parented, Blender places it where it is on the first frame.</li>
+  <li>If your comp has its own camera, Blender still uses a default 50 mm camera, so the framing may differ.</li>
+  <li>If you move the project to another computer, put the footage file next to the <code>.json</code> file and Blender will find it.</li>
+</ul>
+
+<h2>10. Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Try this</th></tr>
+  <tr><td>The panel isn't in the Window menu</td><td>Check the file is in the <code>ScriptUI Panels</code> folder, then restart After Effects.</td></tr>
+  <tr><td>Export says the file can't be written</td><td>Turn on <span class="ui">Allow Scripts to Write Files and Access Network</span>, or choose another folder.</td></tr>
+  <tr><td>Create lights asks for a footage layer</td><td>Select a video, image, or pre-comp layer in the timeline first.</td></tr>
+  <tr><td>The light list shows another comp</td><td>Move your mouse over the panel, or click <span class="ui">Refresh list</span> under <span class="ui">Light tools</span>.</td></tr>
+  <tr><td>Lights flicker</td><td>Raise <span class="ui">Smooth</span>, or make the sample area larger.</td></tr>
+  <tr><td>Colors in Blender look too dark</td><td>Turn off <span class="ui">Convert sRGB Colors to Linear</span> and click <span class="ui">Reload</span>.</td></tr>
+  <tr><td>Blender can't find the footage</td><td>Put the footage file next to the <code>.json</code> file, then click <span class="ui">Reload</span>.</td></tr>
+  <tr><td>Blender won't install LDE Bridge</td><td>LDE Bridge needs Blender 4.2 or later.</td></tr>
+</table>
+
+<h2>11. Support</h2>
+<p>Email <a href="mailto:graph.support@gmail.com">graph.support@gmail.com</a>. Include your After Effects and Blender versions, and the message shown at the bottom of the panel.</p>
+<p class="meta">Light Data Extractor by Graph Team. Light Data Extractor and LDE Bridge are licensed under the GNU General Public License, version 2 or later.</p>
+
+</body>
+</html>

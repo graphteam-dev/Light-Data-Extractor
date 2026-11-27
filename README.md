@@ -1,58 +1,84 @@
 <p align="center">
-  <img src="cover.png" alt="Light Data Extractor for Blender: lights that take their color and brightness from your footage" width="100%">
+  <img src="cover.png" alt="Light Data Extractor: lights that take their color and brightness from your footage" width="100%">
 </p>
 
-# Light Data Extractor for Blender
+# Light Data Extractor
 
-**Lights that take their color and brightness from your footage.** A flickering window, a TV screen, or a fire in your shot can light your 3D scene with the same color, frame by frame, all inside Blender.
+**Lights that take their color and brightness from your footage.** A flickering window, a TV screen, or a fire in your shot can light your 3D scene with the same color, frame by frame.
 
-Free and open source. Made by Graph Team.
+Free and open source, for **Blender** and **After Effects**. Made by Graph Team.
 
 <p align="center">
   <a href="https://github.com/graphteam-dev/Light-Data-Extractor/releases/latest"><b>⬇ Download the latest release</b></a>
 </p>
 
+## Two ways to use it
+
+| | For | What you get |
+|---|---|---|
+| **Light Data Extractor for Blender** | Blender users | A Blender add-on that does everything inside Blender. No After Effects needed |
+| **Light Data Extractor for After Effects** | After Effects users | An After Effects panel that creates live, footage-driven lights, plus **LDE Bridge**, a Blender add-on that brings them into Blender with your footage and a matching camera |
+
+The two Blender add-ons can be installed side by side. Light Data Extractor for Blender uses an **LDE** tab, and LDE Bridge uses an **LDE Bridge** tab.
+
 ## How it works
 
-1. **Load your footage.** You get it on a plane, with a camera that frames it exactly.
-2. **Add lights.** Each light has a green sample square on the footage. Move it over a window, a screen, or a fire.
-3. **Scrub the timeline.** With Live Preview on, each light takes the color and brightness inside its square.
-4. **Bake.** Every light's color and power is keyframed for rendering.
+1. **Place a sample square** over a light source in your footage: a window, a screen, a fire.
+2. **It reads the color** and brightness inside the square on every frame.
+3. **Your lights follow**, with matching color and brightness.
 
 ## Features
 
-- Movies, image sequences, and still images
-- A footage plane and a matching 50 mm camera, with the timeline set to match
 - Point and spot lights, up to 9 at once in a grid
-- Live preview while you scrub, move a square, or change a setting
+- Live lights while you work, or bake them to keyframes
 - **Smooth** to reduce flicker, **Offset** to react earlier or later
 - Black and white points to control when lights turn on
 - Animate a sample square to follow something moving in the shot
-- Bake to keyframes for rendering, or for a render farm
+- **In Blender:** movies, image sequences, and stills, on a plane with a camera that frames it exactly
+- **From After Effects to Blender:** lights, footage on a plane with the same cut and timing, and a matching camera
 
-## Download and install
+## Download
 
-1. Go to the [latest release](https://github.com/graphteam-dev/Light-Data-Extractor/releases/latest) and download **`Light-Data-Extractor-for-Blender-1.0.0.zip`**.
-2. In Blender, open **Edit › Preferences › Get Extensions**.
-3. Open the menu at the top right, choose **Install from Disk**, and pick the zip. Don't unzip it.
-4. In the 3D Viewport, press **N** and open the **LDE** tab.
+Go to the [latest release](https://github.com/graphteam-dev/Light-Data-Extractor/releases/latest) and download what you need:
 
-> **Note:** GitHub also adds "Source code (zip)" and "Source code (tar.gz)" to every release. Those won't install. Download `Light-Data-Extractor-for-Blender-1.0.0.zip`.
+| File | What it is |
+|---|---|
+| `Light-Data-Extractor-for-Blender-1.0.0.zip` | **Light Data Extractor for Blender.** Install this zip in Blender as it is |
+| `Light-Data-Extractor-for-After-Effects-v1.0.zip` | **Light Data Extractor for After Effects.** Unzip it: it has the After Effects panel, LDE Bridge for Blender, and the user guide |
+| `…-User-Guide.pdf` | Each product's user guide |
 
-The release also has the full **User Guide (PDF)**.
+> **Note:** GitHub also adds "Source code (zip)" and "Source code (tar.gz)" to every release. Those won't install. Download the files listed above.
+
+## Install
+
+**Blender add-ons** (Light Data Extractor for Blender, or LDE Bridge)
+1. In Blender, open **Edit › Preferences › Get Extensions**.
+2. Open the menu at the top right, choose **Install from Disk**, and pick the add-on's `.zip`. Don't unzip it.
+3. In the 3D Viewport, press **N** and open the **LDE** or **LDE Bridge** tab.
+
+**After Effects panel**
+1. Copy `Light Data Extractor.jsx` from the `After Effects` folder into `Scripts/ScriptUI Panels/` in your After Effects folder.
+2. In After Effects, open **Settings › Scripting & Expressions** and turn on **Allow Scripts to Write Files and Access Network**.
+3. Restart After Effects and open the panel from the **Window** menu.
 
 ## Requirements
 
-Blender 4.2 or later, on Windows, macOS, or Linux.
+- Blender 4.2 or later, on Windows, macOS, or Linux
+- After Effects 2026, for the After Effects panel
 
 ## Source code
 
-The add-on's code is in [`light_data_extractor_blender/`](light_data_extractor_blender), and the user guide in [`docs/`](docs).
+| Folder | What it is |
+|---|---|
+| [`light_data_extractor_blender/`](light_data_extractor_blender) | Light Data Extractor for Blender |
+| [`after_effects_panel/`](after_effects_panel) | The After Effects panel |
+| [`lde_bridge/`](lde_bridge) | LDE Bridge, the Blender add-on that imports exports from the After Effects panel |
+| [`docs/`](docs) | The user guides |
 
 ## Support
 
-Questions or problems? Email **graph.support@gmail.com**, or [open an issue](https://github.com/graphteam-dev/Light-Data-Extractor/issues). Please include your Blender version.
+Questions or problems? Email **graph.support@gmail.com**, or [open an issue](https://github.com/graphteam-dev/Light-Data-Extractor/issues). Please include your Blender or After Effects version.
 
 ## License
 
-Light Data Extractor for Blender is free software, licensed under the [GNU General Public License v2.0 or later](LICENSE).
+Light Data Extractor is free software, licensed under the [GNU General Public License v2.0 or later](LICENSE). This covers the After Effects panel and both Blender add-ons.
