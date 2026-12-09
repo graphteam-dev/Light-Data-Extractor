@@ -79,6 +79,14 @@ Go to the [latest release](https://github.com/graphteam-dev/Light-Data-Extractor
 
 Questions or problems? Email **graph.support@gmail.com**, or [open an issue](https://github.com/graphteam-dev/Light-Data-Extractor/issues). Please include your Blender or After Effects version.
 
+## Free forever
+
+**Light Data Extractor is free, and always will be.** If you paid for it, you didn't need to: the official version is [free here](https://github.com/graphteam-dev/Light-Data-Extractor/releases/latest).
+
+- **Please don't resell it**, and don't repackage or rebuild it as a paid add-on or product. Share this page instead.
+- **Don't use our name or logo** on other versions, or suggest that Graph Team made or supports them.
+- **Your work is yours.** Use Light Data Extractor for any project, including paid client work.
+
 ## License
 
-Light Data Extractor is free software, licensed under the [GNU General Public License v2.0 or later](LICENSE). This covers the After Effects panel and both Blender add-ons.
+Copyright (C) 2026 Graph Team. Light Data Extractor is licensed under the [GNU General Public License v2.0 or later](LICENSE). This covers the After Effects panel and both Blender add-ons. Anyone who shares or sells a version must keep it under the GPL and provide the source code. The no-resale line above is a request from us and does not change the license. See [NOTICE.txt](NOTICE.txt).
