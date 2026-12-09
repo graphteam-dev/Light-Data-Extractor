@@ -79,6 +79,22 @@ Go to the [latest release](https://github.com/graphteam-dev/Light-Data-Extractor
 
 Questions or problems? Email **graph.support@gmail.com**, or [open an issue](https://github.com/graphteam-dev/Light-Data-Extractor/issues). Please include your Blender or After Effects version.
 
+## Get updates
+
+**In Blender:** add this link once, and Blender can tell you when there's a new version of Light Data Extractor for Blender.
+
+```
+https://graphteam-dev.github.io/addons/index.json
+```
+
+1. In **Edit › Preferences › Get Extensions**, open **Repositories** (top right), click **+** and choose **Add Remote Repository**.
+2. Paste the link, turn on **Check for Updates on Startup** and click **Create**.
+3. Install Light Data Extractor for Blender from the list. If you installed it from a ZIP before, uninstall that version first.
+
+[More help](https://graphteam-dev.github.io/addons/)
+
+**On GitHub:** click **Watch › Custom › Releases** at the top of this page to be notified about new versions. This also covers the After Effects panel and LDE Bridge, which aren't in the Blender link.
+
 ## Free forever
 
 **Light Data Extractor is free, and always will be.** If you paid for it, you didn't need to: the official version is [free here](https://github.com/graphteam-dev/Light-Data-Extractor/releases/latest).
